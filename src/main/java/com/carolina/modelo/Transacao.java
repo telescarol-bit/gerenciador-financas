@@ -1,6 +1,7 @@
 package com.carolina.modelo;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 
 public class Transacao {
@@ -11,8 +12,7 @@ public class Transacao {
     private final String descricao;
 
     public Transacao(BigDecimal valor, LocalDate data, Categoria categoria, String descricao) {
-        validarValor(valor);
-        this.valor = valor;
+        this.valor = validarENormalizarValor(valor);
 
         validarData(data);
         this.data = data;
@@ -24,13 +24,24 @@ public class Transacao {
         this.descricao = descricao;
     }
 
-    private void validarValor(BigDecimal valor) {
+    private BigDecimal validarENormalizarValor(BigDecimal valor) {
         if (valor == null) {
             throw new IllegalArgumentException("O valor não deve ser nulo");
         } 
-        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
+
+        BigDecimal valorVerificado;
+        try {
+             valorVerificado = valor.setScale(2, RoundingMode.UNNECESSARY);
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("O valor não pode possuir mais de duas casas decimais.", e);
+        }
+        
+
+        if (valorVerificado.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("O valor deve ser maior que zero");
         }
+
+        return valorVerificado;
     }
 
     private void validarData(LocalDate data) {
