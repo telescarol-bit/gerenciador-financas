@@ -58,7 +58,7 @@ public class Transacao {
 
     private void validarDescricao(String descricao) {
         if (descricao == null || descricao.isBlank()) {
-            throw new IllegalArgumentException("A descrição não deve ser nula ou vazia.");
+            throw new IllegalArgumentException("A descrição não deve ser nula ou em branco.");
         }
     }
 
