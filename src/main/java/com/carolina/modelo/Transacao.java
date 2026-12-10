@@ -27,15 +27,15 @@ public class Transacao {
     private BigDecimal validarENormalizarValor(BigDecimal valor) {
         if (valor == null) {
             throw new IllegalArgumentException("O valor não deve ser nulo");
-        } 
+        }
 
         BigDecimal valorVerificado;
+
         try {
-             valorVerificado = valor.setScale(2, RoundingMode.UNNECESSARY);
+            valorVerificado = valor.setScale(2, RoundingMode.UNNECESSARY);
         } catch (ArithmeticException e) {
             throw new IllegalArgumentException("O valor não pode possuir mais de duas casas decimais.", e);
         }
-        
 
         if (valorVerificado.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("O valor deve ser maior que zero");
@@ -62,7 +62,7 @@ public class Transacao {
         }
     }
 
-    // GETTERS
+    // Getters
 
     public BigDecimal getValor() {
         return valor;
