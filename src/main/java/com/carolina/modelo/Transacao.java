@@ -1,18 +1,19 @@
 package com.carolina.modelo;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.LocalDate;
 
-public class Transacao {
+import com.carolina.util.ValidacaoNormalizacaoValor;
 
+public class Transacao {
+    private static final String NOME_DO_CAMPO = "O valor de transação";
     private final BigDecimal valor;
     private final LocalDate data;
     private final Categoria categoria;
     private final String descricao;
 
     public Transacao(BigDecimal valor, LocalDate data, Categoria categoria, String descricao) {
-        this.valor = validarENormalizarValor(valor);
+        this.valor = validarENormalizarValorTransacao(valor);
 
         validarData(data);
         this.data = data;
@@ -24,21 +25,11 @@ public class Transacao {
         this.descricao = descricao;
     }
 
-    private BigDecimal validarENormalizarValor(BigDecimal valor) {
-        if (valor == null) {
-            throw new IllegalArgumentException("O valor não deve ser nulo");
-        }
-
-        BigDecimal valorVerificado;
-
-        try {
-            valorVerificado = valor.setScale(2, RoundingMode.UNNECESSARY);
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("O valor não pode possuir mais de duas casas decimais.", e);
-        }
+    private BigDecimal validarENormalizarValorTransacao(BigDecimal valor) {
+        BigDecimal valorVerificado = ValidacaoNormalizacaoValor.validarENormalizarValor(valor, NOME_DO_CAMPO);
 
         if (valorVerificado.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("O valor deve ser maior que zero");
+            throw new IllegalArgumentException(NOME_DO_CAMPO + " deve ser maior que zero");
         }
 
         return valorVerificado;

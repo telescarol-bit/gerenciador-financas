@@ -1,11 +1,13 @@
 package com.carolina.modelo;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.carolina.util.ValidacaoNormalizacaoValor;
+
 public class Conta {
+    private static final String NOME_DO_CAMPO = "O saldo inicial";
     private final String nome;
     private final BigDecimal saldoInicial;
     private final List<Transacao> transacoes = new ArrayList<>();
@@ -24,19 +26,10 @@ public class Conta {
     }
 
     private BigDecimal validarENormalizarSaldoInicial(BigDecimal saldoInicial) {
-        if (saldoInicial == null) {
-            throw new IllegalArgumentException("O saldo inicial não deve ser nulo");
-        }
-
-        BigDecimal valorVerificado;
-        try {
-            valorVerificado = saldoInicial.setScale(2, RoundingMode.UNNECESSARY);
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("O saldo inicial não pode possuir mais de duas casas decimais.", e);
-        }
+        BigDecimal valorVerificado = ValidacaoNormalizacaoValor.validarENormalizarValor(saldoInicial, NOME_DO_CAMPO);
 
         if (valorVerificado.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("O saldo inicial deve ser maior ou igual a zero");
+            throw new IllegalArgumentException(NOME_DO_CAMPO + " deve ser maior ou igual a zero");
         }
         return valorVerificado;
     }
