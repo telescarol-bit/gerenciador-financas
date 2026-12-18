@@ -6,13 +6,13 @@ import java.util.List;
 
 import com.carolina.util.ValidacaoNormalizacaoValor;
 
-public class Conta {
+public abstract class Conta {
     private static final String NOME_DO_CAMPO = "O saldo inicial";
     private final String nome;
     private final BigDecimal saldoInicial;
     private final List<Transacao> transacoes = new ArrayList<>();
 
-    public Conta(String nome, BigDecimal saldoInicial) {
+    protected Conta(String nome, BigDecimal saldoInicial) {
         this.nome = validarNome(nome);
         this.saldoInicial = validarENormalizarSaldoInicial(saldoInicial);
 
@@ -26,12 +26,12 @@ public class Conta {
     }
 
     private BigDecimal validarENormalizarSaldoInicial(BigDecimal saldoInicial) {
-        BigDecimal valorVerificado = ValidacaoNormalizacaoValor.validarENormalizarValor(saldoInicial, NOME_DO_CAMPO);
-
-        if (valorVerificado.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException(NOME_DO_CAMPO + " deve ser maior ou igual a zero");
-        }
+        BigDecimal valorVerificado = ValidacaoNormalizacaoValor.validarNaoNegativoENormalizarValor(saldoInicial, NOME_DO_CAMPO);
         return valorVerificado;
+    }
+
+    protected boolean saldoPermitido(BigDecimal saldoTotal) { 
+        return saldoTotal.compareTo(BigDecimal.ZERO) >= 0;
     }
 
     public String getNome() {
@@ -46,6 +46,10 @@ public class Conta {
         if (transacao == null) {
             throw new IllegalArgumentException("A transação não pode ser nula");
         }
+        BigDecimal saldoVerificado = calcularSaldo().add(transacao.obterValorComSinal());
+        if (!saldoPermitido(saldoVerificado)) {
+            throw new IllegalArgumentException("Saldo insuficiente para realizar a transação.");
+        } 
         transacoes.add(transacao);
     }
 
