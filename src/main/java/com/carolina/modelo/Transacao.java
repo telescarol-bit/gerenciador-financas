@@ -26,14 +26,8 @@ public class Transacao {
     }
 
     private BigDecimal validarENormalizarValorTransacao(BigDecimal valor) {
-        BigDecimal validacaoNaonulo  = ValidacaoNormalizacaoValor.validarNaoNulo(valor, NOME_DO_CAMPO);
-    
-        if (validacaoNaonulo.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException(NOME_DO_CAMPO + " deve ser maior que zero");
-        }
-
-        BigDecimal validacaoEscala = ValidacaoNormalizacaoValor.normalizarEscala(validacaoNaonulo, NOME_DO_CAMPO);
-        return validacaoEscala;
+        BigDecimal valorVerificado = ValidacaoNormalizacaoValor.validarMaiorQueZeroENormalizarValor(valor, NOME_DO_CAMPO);
+        return valorVerificado;
     }
 
     private void validarData(LocalDate data) {

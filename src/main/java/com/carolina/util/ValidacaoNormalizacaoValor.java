@@ -23,6 +23,14 @@ public final class ValidacaoNormalizacaoValor {
         return valorNaoNulo;
     }
 
+    public static BigDecimal validarMaiorQueZero(BigDecimal valor, String nomeDoCampo) {
+        BigDecimal valorNaoNulo = validarNaoNulo(valor, nomeDoCampo);
+        if (valorNaoNulo.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException(nomeDoCampo + " deve ser maior que zero");
+        }
+        return valorNaoNulo;
+    }
+
     public static BigDecimal normalizarEscala(BigDecimal valor, String nomeDoCampo) {
         BigDecimal valorNaoNulo = validarNaoNulo(valor, nomeDoCampo);
         BigDecimal valorVerificado;
@@ -36,5 +44,9 @@ public final class ValidacaoNormalizacaoValor {
 
     public static BigDecimal validarNaoNegativoENormalizarValor(BigDecimal valor, String nomeDoCampo) {
         return normalizarEscala(validarMaiorOuIgualAZero(valor, nomeDoCampo), nomeDoCampo);
+    }
+
+    public static BigDecimal validarMaiorQueZeroENormalizarValor(BigDecimal valor, String nomeDoCampo) {
+        return normalizarEscala(validarMaiorQueZero(valor, nomeDoCampo), nomeDoCampo);
     }
 }
