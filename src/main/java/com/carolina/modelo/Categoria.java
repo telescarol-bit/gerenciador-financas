@@ -6,7 +6,8 @@ public enum Categoria {
     ALIMENTACAO(TipoTransacao.DESPESA),
     REMEDIO(TipoTransacao.DESPESA),
     CASA(TipoTransacao.DESPESA),
-    CARRO(TipoTransacao.DESPESA);
+    CARRO(TipoTransacao.DESPESA),
+    RENDIMENTO(TipoTransacao.RECEITA);
 
     private final TipoTransacao tipo;
 
