@@ -4,8 +4,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-
 import com.carolina.util.ValidacaoNormalizacaoValor;
+import com.carolina.excecoes.SaldoInsuficienteException;
 
 public abstract class Conta {
     private static final String NOME_DO_CAMPO = "O saldo inicial";
@@ -32,10 +32,6 @@ public abstract class Conta {
         return valorVerificado;
     }
 
-    protected boolean saldoPermitido(BigDecimal saldoTotal) {
-        return saldoTotal.compareTo(BigDecimal.ZERO) >= 0;
-    }
-
     public String getNome() {
         return nome;
     }
@@ -44,13 +40,14 @@ public abstract class Conta {
         return saldoInicial;
     }
 
-    public void adicionarTransacao(Transacao transacao) {
+    public void adicionarTransacao(Transacao transacao) throws SaldoInsuficienteException {
         if (transacao == null) {
             throw new IllegalArgumentException("A transação não pode ser nula");
         }
-        BigDecimal saldoVerificado = calcularSaldo().add(transacao.obterValorComSinal());
-        if (!saldoPermitido(saldoVerificado)) {
-            throw new IllegalArgumentException("Saldo insuficiente para realizar a transação.");
+        BigDecimal saldoDisponivel = calcularSaldoDisponivel();
+        if (transacao.obterValorComSinal().compareTo(BigDecimal.ZERO) < 0
+                && transacao.getValor().compareTo(saldoDisponivel) > 0) {
+            throw new SaldoInsuficienteException(saldoDisponivel, transacao.getValor());
         }
         transacoes.add(transacao);
     }
@@ -61,6 +58,10 @@ public abstract class Conta {
             saldoTotal = saldoTotal.add(transacao.obterValorComSinal());
         }
         return saldoTotal;
+    }
+
+    public BigDecimal calcularSaldoDisponivel() {
+        return calcularSaldo();
     }
 
     public List<Transacao> consultarTransacoes() {
