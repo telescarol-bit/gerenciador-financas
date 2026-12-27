@@ -19,4 +19,8 @@ public class ContaPoupanca extends Conta implements Rentavel {
         BigDecimal rendimento = calcularSaldo().multiply(taxaRendimentoMensal);
         return rendimento.setScale(2, RoundingMode.HALF_UP);
     }
+
+    BigDecimal getTaxaRendimentoMensal() {
+        return taxaRendimentoMensal;
+    }
 }
