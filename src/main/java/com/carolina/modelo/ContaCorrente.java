@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import com.carolina.util.ValidacaoNormalizacaoValor;
 
 public class ContaCorrente extends Conta {
-    private static final String NOME_DO_CAMPO = "O limite";
+    private static final String NOME_DO_CAMPO = "limite";
     private final BigDecimal limite;
 
     public ContaCorrente(String nome, BigDecimal saldoInicial, BigDecimal limite) {

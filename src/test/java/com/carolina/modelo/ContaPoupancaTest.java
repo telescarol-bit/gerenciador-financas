@@ -11,6 +11,8 @@ import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import com.carolina.excecoes.SaldoInsuficienteException;
 
@@ -70,7 +72,7 @@ public class ContaPoupancaTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             new ContaPoupanca(NOME, null, TAXA_RENDIMENTO_MENSAL);
         });
-        assertEquals("O saldo inicial não deve ser nulo", e.getMessage());
+        assertEquals("O campo saldo inicial não deve ser nulo.", e.getMessage());
     }
 
     @Test
@@ -78,7 +80,7 @@ public class ContaPoupancaTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             new ContaPoupanca(NOME, new BigDecimal("-0.01"), TAXA_RENDIMENTO_MENSAL);
         });
-        assertEquals("O saldo inicial deve ser maior ou igual a zero", e.getMessage());
+        assertEquals("O campo saldo inicial deve ser maior ou igual a zero.", e.getMessage());
     }
 
     @Test
@@ -86,7 +88,7 @@ public class ContaPoupancaTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             new ContaPoupanca(NOME, new BigDecimal("0.001"), TAXA_RENDIMENTO_MENSAL);
         });
-        assertEquals("O saldo inicial não pode possuir mais de duas casas decimais.", e.getMessage());
+        assertEquals("O campo saldo inicial não pode possuir mais de duas casas decimais.", e.getMessage());
     }
 
     @Test
@@ -94,7 +96,7 @@ public class ContaPoupancaTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             new ContaPoupanca(NOME, new BigDecimal("-0.001"), TAXA_RENDIMENTO_MENSAL);
         });
-        assertEquals("O saldo inicial deve ser maior ou igual a zero", e.getMessage());
+        assertEquals("O campo saldo inicial deve ser maior ou igual a zero.", e.getMessage());
     }
 
     @Test
@@ -112,7 +114,7 @@ public class ContaPoupancaTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             new ContaPoupanca(NOME, SALDO_INICIAL, null);
         });
-        assertEquals("A taxa não deve ser nulo", e.getMessage());
+        assertEquals("O campo taxa não deve ser nulo.", e.getMessage());
     }
 
     @Test
@@ -120,7 +122,7 @@ public class ContaPoupancaTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             new ContaPoupanca(NOME, SALDO_INICIAL, new BigDecimal("0"));
         });
-        assertEquals("A taxa deve ser maior que zero", e.getMessage());
+        assertEquals("O campo taxa deve ser maior que zero.", e.getMessage());
     }
 
     @Test
@@ -128,7 +130,7 @@ public class ContaPoupancaTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             new ContaPoupanca(NOME, SALDO_INICIAL, new BigDecimal("-0.001"));
         });
-        assertEquals("A taxa deve ser maior que zero", e.getMessage());
+        assertEquals("O campo taxa deve ser maior que zero.", e.getMessage());
     }
 
     // ========================================
@@ -178,7 +180,7 @@ public class ContaPoupancaTest {
         SaldoInsuficienteException e = assertThrows(SaldoInsuficienteException.class, () -> {
             contaPadrao.adicionarTransacao(despesa);
         });
-        assertEquals("Transação não realizada. Saldo disponível R$ 100.00. Valor transação: R$ 100.01", e.getMessage());
+        assertEquals("Transação não realizada. Saldo disponível R$ 100.00. Valor transação: R$ 100.01.", e.getMessage());
         assertEquals(new BigDecimal("100.00"), contaPadrao.calcularSaldo());
         assertTrue(contaPadrao.consultarTransacoes().isEmpty());
     }
@@ -192,7 +194,7 @@ public class ContaPoupancaTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             contaPadrao.adicionarTransacao(null);
         });
-        assertEquals("A transação não pode ser nula", e.getMessage());
+        assertEquals("A transação não pode ser nula.", e.getMessage());
     }
 
     @Test
@@ -208,10 +210,10 @@ public class ContaPoupancaTest {
         conta.adicionarTransacao(transacaoDois);
         conta.adicionarTransacao(transacaoTres);
 
-        List<Transacao> transacoesOrdenadas = conta.consultarTransacoes();
-        assertSame(transacaoTres, transacoesOrdenadas.get(0));
-        assertSame(transacaoDois, transacoesOrdenadas.get(1));
-        assertSame(transacaoUm, transacoesOrdenadas.get(2));
+        List<Transacao> transacoes = conta.consultarTransacoes();
+        assertSame(transacaoTres, transacoes.get(0));
+        assertSame(transacaoDois, transacoes.get(1));
+        assertSame(transacaoUm, transacoes.get(2));
     }
 
     @Test
@@ -243,9 +245,9 @@ public class ContaPoupancaTest {
         contaPadrao.adicionarTransacao(transacaoUm);
         contaPadrao.adicionarTransacao(transacaoDois);
 
-        List<Transacao> transacoesOrdenadas = contaPadrao.consultarTransacoes();
+        List<Transacao> transacoes = contaPadrao.consultarTransacoes();
         assertThrows(UnsupportedOperationException.class, () -> {
-            transacoesOrdenadas.clear();
+            transacoes.clear();
         });
     }
 
@@ -253,20 +255,24 @@ public class ContaPoupancaTest {
     // VALIDAÇÃO ESTIMATIVA DE RENDIMENTO
     // ==================================
 
+    @ParameterizedTest
+    @CsvSource({
+            "1000.00, 5.00",
+            "333.33, 1.67",
+            "1.00, 0.01",
+            "0.99, 0.00"
+    })
+    void estimarRendimentoCorreto(BigDecimal saldo, BigDecimal rendimentoEsperado) {
+        ContaPoupanca conta = new ContaPoupanca(NOME, saldo, TAXA_RENDIMENTO_MENSAL);
+        assertEquals(rendimentoEsperado, conta.estimarRendimento());
+    }
+
     @Test
-    void estimarRendimentoCorreto() throws SaldoInsuficienteException {
-        ContaPoupanca conta1 = new ContaPoupanca(NOME, new BigDecimal("1000"), TAXA_RENDIMENTO_MENSAL);
-        assertEquals(new BigDecimal("5.00"), conta1.estimarRendimento());
-        ContaPoupanca conta2 = new ContaPoupanca(NOME, new BigDecimal("333.33"), TAXA_RENDIMENTO_MENSAL);
-        assertEquals(new BigDecimal("1.67"), conta2.estimarRendimento());
-        ContaPoupanca conta3 = new ContaPoupanca(NOME, new BigDecimal("1.00"), TAXA_RENDIMENTO_MENSAL);
-        assertEquals(new BigDecimal("0.01"), conta3.estimarRendimento());
-        ContaPoupanca conta4 = new ContaPoupanca(NOME, new BigDecimal("0.99"), TAXA_RENDIMENTO_MENSAL);
-        assertEquals(new BigDecimal("0.00"), conta4.estimarRendimento());
-        ContaPoupanca conta5 = new ContaPoupanca(NOME, new BigDecimal("1000"), TAXA_RENDIMENTO_MENSAL);
-        conta5.adicionarTransacao(
-                new Transacao(new BigDecimal("500"), DATA_PADRAO, Categoria.ALIMENTACAO, DESCRICAO_PADRAO_DESPESA));
-        assertEquals(new BigDecimal("2.50"), conta5.estimarRendimento());
+    void estimarRendimentoAposDespesa() throws SaldoInsuficienteException {
+        ContaPoupanca conta = new ContaPoupanca(NOME, new BigDecimal("1000"), TAXA_RENDIMENTO_MENSAL);
+        conta.adicionarTransacao(new Transacao(new BigDecimal("500"), DATA_PADRAO, Categoria.ALIMENTACAO,
+                DESCRICAO_PADRAO_DESPESA));
+        assertEquals(new BigDecimal("2.50"), conta.estimarRendimento());
     }
 
     @Test
@@ -288,7 +294,7 @@ public class ContaPoupancaTest {
     }
 
     @Test
-    void deveEstimarRendimentoZeroParaSaldoZero(){
+    void deveEstimarRendimentoZeroParaSaldoZero() {
         ContaPoupanca conta = new ContaPoupanca(NOME, new BigDecimal("0"), TAXA_RENDIMENTO_MENSAL);
         assertEquals(new BigDecimal("0.00"), conta.estimarRendimento());
     }

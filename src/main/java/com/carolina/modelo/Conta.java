@@ -8,7 +8,7 @@ import com.carolina.util.ValidacaoNormalizacaoValor;
 import com.carolina.excecoes.SaldoInsuficienteException;
 
 public abstract class Conta {
-    private static final String NOME_DO_CAMPO = "O saldo inicial";
+    private static final String NOME_DO_CAMPO = "saldo inicial";
     private final String nome;
     private final BigDecimal saldoInicial;
     private final List<Transacao> transacoes = new ArrayList<>();
@@ -42,7 +42,7 @@ public abstract class Conta {
 
     public void adicionarTransacao(Transacao transacao) throws SaldoInsuficienteException {
         if (transacao == null) {
-            throw new IllegalArgumentException("A transação não pode ser nula");
+            throw new IllegalArgumentException("A transação não pode ser nula.");
         }
         BigDecimal saldoDisponivel = calcularSaldoDisponivel();
         if (transacao.obterValorComSinal().compareTo(BigDecimal.ZERO) < 0

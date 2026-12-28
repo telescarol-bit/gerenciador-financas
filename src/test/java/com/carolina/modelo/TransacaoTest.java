@@ -39,7 +39,7 @@ public class TransacaoTest {
             new Transacao(new BigDecimal("0"), DATA_PADRAO, Categoria.ALIMENTACAO,
                     DESCRICAO_PADRAO_DESPESA);
         });
-        assertEquals("O valor de transação deve ser maior que zero", e.getMessage());
+        assertEquals("O campo valor de transação deve ser maior que zero.", e.getMessage());
     }
 
     @Test
@@ -48,7 +48,7 @@ public class TransacaoTest {
             new Transacao(new BigDecimal("-0.01"), DATA_PADRAO, Categoria.ALIMENTACAO,
                     DESCRICAO_PADRAO_DESPESA);
         });
-        assertEquals("O valor de transação deve ser maior que zero", e.getMessage());
+        assertEquals("O campo valor de transação deve ser maior que zero.", e.getMessage());
     }
 
     @Test
@@ -57,7 +57,7 @@ public class TransacaoTest {
             new Transacao(new BigDecimal("-0.001"), DATA_PADRAO, Categoria.ALIMENTACAO,
                     DESCRICAO_PADRAO_DESPESA);
         });
-        assertEquals("O valor de transação deve ser maior que zero", e.getMessage());
+        assertEquals("O campo valor de transação deve ser maior que zero.", e.getMessage());
     }
 
     @Test
@@ -66,7 +66,7 @@ public class TransacaoTest {
             new Transacao(null, DATA_PADRAO, Categoria.ALIMENTACAO,
                     DESCRICAO_PADRAO_DESPESA);
         });
-        assertEquals("O valor de transação não deve ser nulo", e.getMessage());
+        assertEquals("O campo valor de transação não deve ser nulo.", e.getMessage());
     }
 
     @Test
@@ -103,7 +103,7 @@ public class TransacaoTest {
             new Transacao(new BigDecimal("10.001"), DATA_PADRAO, Categoria.ALIMENTACAO,
                     DESCRICAO_PADRAO_DESPESA);
         });
-        assertEquals("O valor de transação não pode possuir mais de duas casas decimais.", e.getMessage());
+        assertEquals("O campo valor de transação não pode possuir mais de duas casas decimais.", e.getMessage());
     }
 
     // =======================================

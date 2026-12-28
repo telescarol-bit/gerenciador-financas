@@ -6,7 +6,7 @@ import java.math.RoundingMode;
 import com.carolina.util.ValidacaoNormalizacaoValor;
 
 public class ContaPoupanca extends Conta implements Rentavel {
-    private static final String NOME_DO_CAMPO = "A taxa";
+    private static final String NOME_DO_CAMPO = "taxa";
     private final BigDecimal taxaRendimentoMensal; // Representação decimal do Percentual
 
     public ContaPoupanca(String nome, BigDecimal saldoInicial, BigDecimal taxa) {

@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import com.carolina.util.ValidacaoNormalizacaoValor;
 
 public class Transacao {
-    private static final String NOME_DO_CAMPO = "O valor de transação";
+    private static final String NOME_DO_CAMPO = "valor de transação";
     private final BigDecimal valor;
     private final LocalDate data;
     private final Categoria categoria;
@@ -26,7 +26,8 @@ public class Transacao {
     }
 
     private BigDecimal validarENormalizarValorTransacao(BigDecimal valor) {
-        BigDecimal valorVerificado = ValidacaoNormalizacaoValor.validarMaiorQueZeroENormalizarValor(valor, NOME_DO_CAMPO);
+        BigDecimal valorVerificado = ValidacaoNormalizacaoValor.validarMaiorQueZeroENormalizarValor(valor,
+                NOME_DO_CAMPO);
         return valorVerificado;
     }
 
