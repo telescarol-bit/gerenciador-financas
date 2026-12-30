@@ -17,9 +17,10 @@ O projeto foi pensado com dois objetivos: gerenciar finanças pessoais de maneir
 
 ## Tecnologias
 
-- Java
+- Java 17
 - Maven
 - Git e GitHub
+- JUnit 5
 
 ## Estrutura do projeto
 
@@ -61,13 +62,22 @@ Responsabilidade: validação de dados numéricos e normalização de escala em 
 - **Hierarquia de contas:** `Conta` é uma classe abstrata. O saldo disponível, por padrão igual ao saldo, é sobrescrito pela conta corrente (saldo mais limite), e a regra de recusa fica em um só lugar.
 - **Interface `Rentavel`:** representa o rendimento como uma capacidade, e não como parte de toda conta. Apenas `ContaPoupanca` a implementa, mas outras classes poderão implementá-la no futuro.
 
+## Como executar os testes
+
+O projeto possui testes automatizados para o modelo e para as validações.
+
+Requisitos: JDK 17 ou superior e Maven.
+
+```
+mvn test
+```
+
 ## Objetivo de aprendizado
 
 Desenvolver a aplicação por completo, compreendendo cada etapa do desenvolvimento em programação.
 
 ## Melhorias futuras
 
-- Testes automatizados
 - Remoção de transações (exige identificador)
 - Persistência em banco de dados
 - API
