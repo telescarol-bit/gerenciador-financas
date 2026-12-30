@@ -27,6 +27,9 @@ public class ContaPoupancaTest {
     private static final BigDecimal VALOR_TRANSACAO = new BigDecimal("50");
     private ContaPoupanca contaPadrao;
 
+
+    // As regras herdadas da classe Conta são testadas nessa classe.
+    
     @BeforeEach
     void setUp() {
         contaPadrao = new ContaPoupanca(NOME, SALDO_INICIAL, TAXA_RENDIMENTO_MENSAL);
