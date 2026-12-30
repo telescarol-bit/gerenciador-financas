@@ -18,4 +18,8 @@ public class ContaCorrente extends Conta {
     public BigDecimal calcularSaldoDisponivel() {
         return calcularSaldo().add(limite);
     }
+
+    public BigDecimal getLimite(){
+        return limite;
+    }
 }
